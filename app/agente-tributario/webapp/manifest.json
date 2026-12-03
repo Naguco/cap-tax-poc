@@ -26,23 +26,6 @@
           "synchronizationMode": "None",
           "operationMode": "Server"
         }
-      },
-      "app": {
-        "type": "sap.ui.model.json.JSONModel",
-        "settings": {
-          "data": {
-            "state": "IDLE",
-            "caseIdInput": "",
-            "busy": false,
-            "currentCase": null,
-            "analysisResult": null,
-            "plazo": null,
-            "documents": [],
-            "missingDocs": [],
-            "hasMissingDocs": false,
-            "summaryHtml": ""
-          }
-        }
       }
     },
     "routing": {
