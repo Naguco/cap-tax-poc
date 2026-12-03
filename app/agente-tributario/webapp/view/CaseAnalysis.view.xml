@@ -31,7 +31,7 @@
                                 class="sapUiSmallMarginEnd" />
                             <BusyIndicator
                                 visible="{app>/busy}"
-                                size="Small" />
+                                size="1.5rem" />
                         </HBox>
                     </content>
                 </Panel>

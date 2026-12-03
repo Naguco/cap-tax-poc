@@ -12,6 +12,7 @@
     "deviceTypes": { "desktop": true, "tablet": false, "phone": false }
   },
   "sap.ui5": {
+    "componentPreload": "off",
     "rootView": {
       "viewName": "agente.tributario.view.App",
       "type": "XML",
