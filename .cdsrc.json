@@ -4,8 +4,7 @@
       "kind": "sqlite",
       "credentials": {
         "database": ":memory:"
-      },
-      "impl": "@cap-js/sqlite"
+      }
     }
   }
 }
