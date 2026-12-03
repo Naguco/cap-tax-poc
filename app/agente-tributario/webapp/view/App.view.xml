@@ -2,17 +2,14 @@
     controllerName="agente.tributario.controller.App"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
-    displayBlock="true">
-    <SplitApp id="splitApp">
-        <masterPages>
-            <mvc:XMLView
-                id="historyView"
-                viewName="agente.tributario.view.History" />
-        </masterPages>
-        <detailPages>
-            <mvc:XMLView
-                id="caseAnalysisView"
-                viewName="agente.tributario.view.CaseAnalysis" />
-        </detailPages>
-    </SplitApp>
+    xmlns:f="sap.f"
+    displayBlock="true"
+    height="100%">
+    <App id="shellApp">
+        <f:FlexibleColumnLayout
+            id="fcl"
+            layout="{app>/layout}"
+            backgroundDesign="Solid"
+            stateChange=".onStateChange" />
+    </App>
 </mvc:View>

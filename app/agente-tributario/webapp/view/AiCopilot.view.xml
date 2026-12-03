@@ -1,0 +1,147 @@
+<mvc:View
+    controllerName="agente.tributario.controller.AiCopilot"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core">
+    <f:DynamicPage
+        id="aiCopilotPage"
+        headerExpanded="false"
+        showFooter="{= !${app>/aiPanel/busy} &amp;&amp; ${app>/aiPanel/hasResult} &amp;&amp; ${app>/aiPanel/plazo} !== 'fuera_plazo' }">
+
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://ai" size="1.25rem" color="#5D36FF" class="sapUiTinyMarginEnd" />
+                        <Title text="{i18n>copilotTitle}" level="H3" />
+                    </HBox>
+                </f:heading>
+                <f:snappedContent>
+                    <Text text="Caso {app>/aiPanel/caseId} · {app>/aiPanel/taxpayerName}" />
+                </f:snappedContent>
+                <f:expandedContent>
+                    <Text text="Caso {app>/aiPanel/caseId} · {app>/aiPanel/taxpayerName}" />
+                </f:expandedContent>
+                <f:navigationActions>
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="{= ${app>/layout} === 'EndColumnFullScreen' ? 'sap-icon://exit-full-screen' : 'sap-icon://full-screen' }"
+                        tooltip="Pantalla completa"
+                        press=".onToggleFullScreen" />
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        tooltip="Cerrar análisis"
+                        press=".onCloseCopilot" />
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- 1. Live Case Retrieval & Analysis Progress -->
+                <VBox visible="{app>/aiPanel/busy}">
+                    <VBox class="aeatAiHeaderBanner sapUiSmallMarginBottom">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <Title text="{i18n>pipelineRunningTitle}" level="H4" />
+                            <BusyIndicator size="1.2rem" />
+                        </HBox>
+                        <Text text="{i18n>pipelineRunningSub}" class="sapUiTinyMarginTop sapUiSmallMarginBottom" />
+                        <ProgressIndicator
+                            percentValue="{app>/aiPanel/progressPercent}"
+                            displayValue="{app>/aiPanel/currentStageLabel}"
+                            state="Information" />
+                    </VBox>
+
+                    <List
+                        items="{app>/aiPanel/steps}"
+                        showSeparators="None">
+                        <CustomListItem class="sapUiTinyMarginBottom">
+                            <HBox alignItems="Center" justifyContent="SpaceBetween" class="aeatStepRow">
+                                <HBox alignItems="Center">
+                                    <core:Icon
+                                        src="{app>icon}"
+                                        size="1.25rem"
+                                        color="#0070F2"
+                                        class="sapUiSmallMarginEnd" />
+                                    <VBox>
+                                        <Title text="{app>title}" level="H5" wrapping="true" />
+                                        <Text text="{app>subtitle}" wrapping="true" />
+                                    </VBox>
+                                </HBox>
+                                <ObjectStatus
+                                    text="{ path: 'app>status', formatter: '.formatter.formatPipelineStepLabel' }"
+                                    state="{ path: 'app>status', formatter: '.formatter.formatPipelineStepState' }"
+                                    inverted="true" />
+                            </HBox>
+                        </CustomListItem>
+                    </List>
+                </VBox>
+
+                <!-- 2. Completed Case Analysis -->
+                <VBox visible="{= !${app>/aiPanel/busy} &amp;&amp; ${app>/aiPanel/hasResult} }">
+
+                    <!-- Branch A: Out-of-Deadline Case -->
+                    <VBox visible="{= ${app>/aiPanel/plazo} === 'fuera_plazo' }">
+                        <VBox class="aeatAiCard" alignItems="Center">
+                            <IllustratedMessage
+                                illustrationType="sapIllus-UnableToLoad"
+                                illustrationSize="Spot"
+                                title="{i18n>expiredIllusTitle}"
+                                description="{i18n>expiredIllusDesc}" />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Branch B: In-Time Case Summary -->
+                    <VBox visible="{= ${app>/aiPanel/plazo} !== 'fuera_plazo' }">
+
+                        <!-- Extensive Multi-Paragraph Executive Summary -->
+                        <VBox class="aeatAiCard aeatAiCardAccent sapUiSmallMarginBottom">
+                            <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                                <core:Icon src="sap-icon://business-objects-experience" color="#0070F2" class="sapUiTinyMarginEnd" />
+                                <Title text="{i18n>cardExecSummary}" level="H4" />
+                            </HBox>
+                            <VBox items="{app>/aiPanel/executiveParagraphs}">
+                                <Text
+                                    text="{app>text}"
+                                    class="aeatSummaryParagraph sapUiSmallMarginBottom" />
+                            </VBox>
+                        </VBox>
+
+                        <!-- Key Findings -->
+                        <VBox
+                            visible="{= ${app>/aiPanel/keyPoints}.length > 0 }"
+                            class="aeatAiCard sapUiSmallMarginBottom">
+                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                <core:Icon src="sap-icon://inspection" color="#0070F2" class="sapUiTinyMarginEnd" />
+                                <Title text="{i18n>cardKeyFindings}" level="H5" />
+                            </HBox>
+                            <List items="{app>/aiPanel/keyPoints}" showSeparators="Inner">
+                                <CustomListItem>
+                                    <HBox alignItems="Start" class="sapUiTinyMarginTopBottom">
+                                        <core:Icon src="sap-icon://accept" color="#107E3E" class="sapUiSmallMarginEnd sapUiTinyMarginTop" />
+                                        <Text text="{app>text}" />
+                                    </HBox>
+                                </CustomListItem>
+                            </List>
+                        </VBox>
+
+                    </VBox>
+                </VBox>
+            </VBox>
+        </f:content>
+
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>btnCopySummary}"
+                    icon="sap-icon://copy"
+                    type="Emphasized"
+                    press=".onCopySummary" />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

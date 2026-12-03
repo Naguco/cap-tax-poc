@@ -1,0 +1,55 @@
+<mvc:View
+    controllerName="agente.tributario.controller.Welcome"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="welcomePage"
+        showHeader="false"
+        enableScrolling="true">
+        <content>
+            <FlexBox
+                alignItems="Center"
+                justifyContent="Center"
+                direction="Column"
+                class="aeatLauncherViewport sapUiMediumMargin">
+
+                <VBox class="aeatLauncherCard">
+                    <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon
+                            src="sap-icon://ai"
+                            size="1.75rem"
+                            color="#0070F2"
+                            class="sapUiSmallMarginEnd" />
+                        <Title
+                            text="{i18n>launcherTitle}"
+                            level="H1"
+                            titleStyle="H2" />
+                    </HBox>
+
+                    <Text
+                        text="{i18n>launcherSubtitle}"
+                        class="sapUiMediumMarginBottom" />
+
+                    <HBox width="100%" alignItems="Center" wrap="Wrap">
+                        <Input
+                            id="caseIdLauncherInput"
+                            value="{app>/caseIdQuery}"
+                            placeholder="{i18n>launcherPlaceholder}"
+                            submit=".onSubmitCaseId"
+                            width="21rem"
+                            class="sapUiSmallMarginEnd sapUiTinyMarginBottom" />
+                        <Button
+                            text="{i18n>launcherBtn}"
+                            type="Emphasized"
+                            icon="sap-icon://begin"
+                            enabled="{= !${app>/aiPanel/busy} }"
+                            press=".onSubmitCaseId"
+                            class="sapUiTinyMarginBottom" />
+                    </HBox>
+                </VBox>
+
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,202 @@
+<mvc:View
+    controllerName="agente.tributario.controller.CaseDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <uxap:ObjectPageLayout
+        id="caseObjectPage"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        upperCaseAnchorBar="false"
+        busy="{app>/busyDetail}">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:breadcrumbs>
+                    <Breadcrumbs currentLocationText="Caso {app>/currentCase/caseId}">
+                        <Link text="{i18n>breadcrumbInbox}" press=".onNavBackToWelcome" />
+                    </Breadcrumbs>
+                </uxap:breadcrumbs>
+
+                <uxap:expandedHeading>
+                    <HBox alignItems="Center" wrap="Wrap">
+                        <Title text="{app>/currentCase/taxpayerName}" level="H2" wrapping="true" class="sapUiSmallMarginEnd" />
+                        <ObjectStatus
+                            text="Caso {app>/currentCase/caseId}"
+                            state="Indication05"
+                            inverted="true" />
+                    </HBox>
+                </uxap:expandedHeading>
+
+                <uxap:snappedHeading>
+                    <HBox alignItems="Center">
+                        <Avatar
+                            initials="{ path: 'app>/currentCase/taxpayerName', formatter: '.formatter.formatInitials' }"
+                            displaySize="S"
+                            backgroundColor="Accent6"
+                            class="sapUiSmallMarginEnd" />
+                        <VBox>
+                            <Title text="{app>/currentCase/taxpayerName}" level="H3" wrapping="true" />
+                            <Text text="Caso {app>/currentCase/caseId} · NIF {app>/currentCase/nif} · { path: 'app>/currentCase/disputedAmount', formatter: '.formatter.formatCurrency' }" />
+                        </VBox>
+                    </HBox>
+                </uxap:snappedHeading>
+
+                <uxap:expandedContent>
+                    <Text text="NIF {app>/currentCase/nif} · {app>/currentCase/caseTypeName} · {app>/currentCase/taxConcept} ({app>/currentCase/taxPeriod})" />
+                </uxap:expandedContent>
+
+                <uxap:actions>
+                    <Input
+                        value="{app>/inlineCaseIdQuery}"
+                        placeholder="ID de otro caso..."
+                        width="10rem"
+                        submit=".onInlineCaseSubmit" />
+                    <Button
+                        text="{= ${app>/currentCase/hasAiRun} ? ${i18n>btnReRunAi} : ${i18n>btnRunAi} }"
+                        type="Emphasized"
+                        icon="sap-icon://ai"
+                        enabled="{= !${app>/aiPanel/busy} }"
+                        press=".onRunAiAnalysis" />
+                    <Button
+                        text="{i18n>btnOpenAiPanel}"
+                        type="Ghost"
+                        icon="sap-icon://inspection"
+                        visible="{= ${app>/aiPanel/hasResult} &amp;&amp; ${app>/aiPanel/caseId} === ${app>/currentCase/caseId} &amp;&amp; ${app>/layout} === 'TwoColumnsMidExpanded' }"
+                        press=".onShowAiPanel" />
+                </uxap:actions>
+
+                <uxap:navigationActions>
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        tooltip="{i18n>btnNewLookup}"
+                        press=".onNavBackToWelcome" />
+                </uxap:navigationActions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <VBox width="100%">
+                <MessageStrip
+                    text="{ path: 'app>/currentCase/deadlineDate', formatter: '.formatter.formatDeadlineBannerText' }"
+                    type="{ path: 'app>/currentCase/deadlineDate', formatter: '.formatter.formatDeadlineState' }"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom" />
+
+                <FlexBox wrap="Wrap" alignItems="Stretch">
+                    <VBox class="aeatHeaderKpiBox sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                        <Text text="{i18n>kpiDisputedAmount}" class="aeatKpiLabel" />
+                        <ObjectNumber
+                            number="{ path: 'app>/currentCase/disputedAmount', formatter: '.formatter.formatDecimal' }"
+                            unit="EUR"
+                            emphasized="true"
+                            state="{ path: 'app>/currentCase/priority', formatter: '.formatter.formatPriorityState' }"
+                            class="sapUiTinyMarginTop" />
+                    </VBox>
+
+                    <VBox class="aeatHeaderKpiBox sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                        <Text text="{i18n>kpiAssessmentAmount}" class="aeatKpiLabel" />
+                        <ObjectNumber
+                            number="{ path: 'app>/currentCase/assessmentAmount', formatter: '.formatter.formatDecimal' }"
+                            unit="EUR"
+                            class="sapUiTinyMarginTop" />
+                    </VBox>
+
+                    <VBox class="aeatHeaderKpiBox sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                        <Text text="{i18n>kpiPenaltyAmount}" class="aeatKpiLabel" />
+                        <ObjectNumber
+                            number="{ path: 'app>/currentCase/penaltyAmount', formatter: '.formatter.formatDecimal' }"
+                            unit="EUR"
+                            state="Warning"
+                            class="sapUiTinyMarginTop" />
+                    </VBox>
+
+                    <VBox class="aeatHeaderKpiBox sapUiSmallMarginEnd sapUiTinyMarginBottom">
+                        <Text text="Prioridad y Recaudación" class="aeatKpiLabel" />
+                        <HBox alignItems="Center" wrap="Wrap" class="sapUiTinyMarginTop">
+                            <ObjectStatus
+                                text="{ path: 'app>/currentCase/priority', formatter: '.formatter.formatPriorityText' }"
+                                state="{ path: 'app>/currentCase/priority', formatter: '.formatter.formatPriorityState' }"
+                                inverted="true"
+                                class="sapUiTinyMarginEnd" />
+                            <ObjectStatus
+                                text="{ path: 'app>/currentCase/collectionStatus', formatter: '.formatter.formatCollectionText' }"
+                                state="{ path: 'app>/currentCase/collectionStatus', formatter: '.formatter.formatCollectionState' }" />
+                        </HBox>
+                    </VBox>
+                </FlexBox>
+            </VBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+            <!-- Section 1: Case Overview -->
+            <uxap:ObjectPageSection id="overviewSection" title="{i18n>sectionOverview}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="{i18n>sectionReasonTitle}">
+                        <uxap:blocks>
+                            <VBox width="100%">
+                                <VBox class="aeatReasonCallout sapUiSmallMarginBottom">
+                                    <Title text="Motivo del Caso" level="H5" class="sapUiTinyMarginBottom" />
+                                    <Text text="{app>/currentCase/reason}" />
+                                </VBox>
+
+                                <VBox class="aeatSurfaceCard">
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ColumnLayout"
+                                        columnsXL="2"
+                                        columnsL="2"
+                                        columnsM="2">
+                                        <f:content>
+                                            <core:Title text="Identificación" />
+                                            <Label text="{i18n>lblCaseId}" />
+                                            <Text text="{app>/currentCase/caseId}" />
+                                            <Label text="{i18n>lblTaxpayer}" />
+                                            <Text text="{app>/currentCase/taxpayerName}" />
+                                            <Label text="{i18n>lblNif}" />
+                                            <Text text="{app>/currentCase/nif}" />
+                                            <Label text="{i18n>lblRepresentative}" />
+                                            <Text text="{ path: 'app>/currentCase/authorizedRepresentative', formatter: '.formatter.formatRepresentative' }" />
+                                            <Label text="{i18n>lblTaxDomicile}" />
+                                            <Text text="{app>/currentCase/taxDomicile}" />
+
+                                            <core:Title text="Datos del Caso" />
+                                            <Label text="{i18n>lblCaseType}" />
+                                            <Text text="{app>/currentCase/caseTypeName}" />
+                                            <Label text="{i18n>lblTaxConcept}" />
+                                            <Text text="{app>/currentCase/taxConcept} — {app>/currentCase/taxPeriod}" />
+                                            <Label text="{i18n>lblAssignedInspector}" />
+                                            <Text text="{app>/currentCase/assignedInspector}" />
+                                            <Label text="{i18n>lblFilingDate}" />
+                                            <Text text="{ path: 'app>/currentCase/filingDate', formatter: '.formatter.formatDate' }" />
+                                            <Label text="{i18n>lblDeadlineDate}" />
+                                            <ObjectStatus
+                                                text="{ path: 'app>/currentCase/deadlineDate', formatter: '.formatter.formatDate' }"
+                                                state="{ path: 'app>/currentCase/deadlineDate', formatter: '.formatter.formatDeadlineState' }" />
+                                            <Label text="{i18n>lblCaseStatus}" />
+                                            <ObjectStatus text="{app>/currentCase/status}" state="Information" />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </VBox>
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Section 2: Document Audit -->
+            <uxap:ObjectPageSection id="documentsSection" title="{i18n>sectionDocuments}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <core:Fragment fragmentName="agente.tributario.view.fragment.DocumentAuditTable" type="XML" />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

@@ -19,7 +19,7 @@ module.exports = class CaseService extends cds.ApplicationService {
 
     // 1. Fetch case
     const caseData = await SELECT.one.from(Cases).where({ caseId });
-    if (!caseData) return req.error(404, `Expediente ${caseId} no encontrado`);
+    if (!caseData) return req.error(404, `Caso ${caseId} no encontrado`);
 
     // 2. Deadline check — ISO string comparison works for YYYY-MM-DD
     const today = new Date().toISOString().split('T')[0];

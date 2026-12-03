@@ -1,0 +1,57 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <VBox width="100%">
+        <VBox class="aeatSurfaceCard sapUiSmallMarginBottom" visible="{= ${app>/docStats/total} > 0 }">
+            <HBox justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap">
+                <Title text="{i18n>docCompletenessTitle}" level="H5" />
+                <ObjectStatus
+                    text="{app>/docStats/completenessText}"
+                    state="{app>/docStats/completenessState}"
+                    inverted="true" />
+            </HBox>
+            <ProgressIndicator
+                percentValue="{app>/docStats/completenessPercent}"
+                displayValue="{app>/docStats/presentCount} de {app>/docStats/total} documentos disponibles en el caso"
+                state="{app>/docStats/completenessState}"
+                class="sapUiTinyMarginTop" />
+        </VBox>
+
+        <Table
+            id="documentAuditTable"
+            items="{app>/documents}"
+            alternateRowColors="true"
+            noDataText="{i18n>noDocsRegistered}">
+            <columns>
+                <Column>
+                    <Text text="{i18n>colDocName}" />
+                </Column>
+                <Column width="15rem" hAlign="End">
+                    <Text text="{i18n>colDocStatus}" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem vAlign="Middle">
+                    <cells>
+                        <HBox alignItems="Center">
+                            <core:Icon
+                                src="{ parts: ['app>docType', 'app>fileName'], formatter: '.formatter.formatDocIcon' }"
+                                size="1.25rem"
+                                color="#0070F2"
+                                class="sapUiSmallMarginEnd" />
+                            <VBox>
+                                <ObjectIdentifier title="{app>docType}" />
+                                <Text
+                                    text="{= ${app>present} ? 'Documento recuperado e indexado en el caso' : 'Documento no disponible en el caso' }" />
+                            </VBox>
+                        </HBox>
+                        <ObjectStatus
+                            text="{ parts: ['app>present', 'app>requiredField'], formatter: '.formatter.formatDocStatusText' }"
+                            state="{ parts: ['app>present', 'app>requiredField'], formatter: '.formatter.formatDocStatusState' }"
+                            icon="{ parts: ['app>present', 'app>requiredField'], formatter: '.formatter.formatDocStatusIcon' }" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</core:FragmentDefinition>

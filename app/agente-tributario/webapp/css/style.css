@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Análisis de Casos Tributarios — SAP Horizon Clean Styling
+   ========================================================================== */
+
+.aeatKpiLabel {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--sapContent_LabelColor);
+}
+
+/* Case List Item */
+.aeatCaseItem.sapMLIB {
+    border-bottom: 1px solid var(--sapList_BorderColor);
+}
+
+/* Direct Case ID Launcher (Initial Screen) */
+.aeatLauncherViewport {
+    min-height: 78vh;
+    width: 100%;
+}
+
+.aeatLauncherCard {
+    max-width: 36rem;
+    width: 100%;
+    background-color: var(--sapTile_Background);
+    border: 1px solid var(--sapTile_BorderColor);
+    border-top: 4px solid var(--sapBrandColor);
+    border-radius: 1rem;
+    padding: 2.25rem 2.5rem;
+    box-shadow: var(--sapContent_Shadow1);
+}
+
+.aeatSurfaceCard {
+    background-color: var(--sapTile_Background);
+    border: 1px solid var(--sapTile_BorderColor);
+    border-radius: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--sapContent_Shadow0);
+}
+
+/* ObjectPage Economic KPI Strip & Description Callout */
+.aeatHeaderKpiBox {
+    background-color: var(--sapTile_Background);
+    border: 1px solid var(--sapTile_BorderColor);
+    border-radius: 0.625rem;
+    padding: 0.65rem 1rem;
+    min-width: 10.5rem;
+}
+
+.aeatReasonCallout {
+    background-color: var(--sapInformationBackground);
+    border: 1px solid var(--sapInformationBorderColor);
+    border-radius: 0.625rem;
+    padding: 1rem 1.2rem;
+}
+
+/* AI Analysis Column */
+.aeatAiHeaderBanner {
+    background: linear-gradient(135deg, rgba(0, 112, 242, 0.09) 0%, rgba(93, 54, 255, 0.09) 100%);
+    border: 1px solid var(--sapInformationBorderColor);
+    border-radius: 0.75rem;
+    padding: 0.95rem 1.15rem;
+}
+
+.aeatAiCard {
+    background-color: var(--sapTile_Background);
+    border: 1px solid var(--sapTile_BorderColor);
+    border-radius: 0.75rem;
+    padding: 1.2rem 1.35rem;
+    box-shadow: var(--sapContent_Shadow0);
+}
+
+.aeatAiCardAccent {
+    border-top: 3px solid var(--sapBrandColor);
+}
+
+.aeatSummaryParagraph {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--sapTextColor);
+}
+
+.aeatStepRow {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    background-color: var(--sapTile_Background);
+    border: 1px solid var(--sapTile_BorderColor);
+}

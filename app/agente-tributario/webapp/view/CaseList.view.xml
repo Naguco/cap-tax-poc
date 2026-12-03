@@ -1,0 +1,131 @@
+<mvc:View
+    controllerName="agente.tributario.controller.CaseList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+    <f:DynamicPage
+        id="caseListDynamicPage"
+        headerExpanded="false"
+        toggleHeaderOnTitleClick="false"
+        fitContent="false">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>worklistTitle}" level="H2" />
+                </f:heading>
+                <f:expandedContent>
+                    <Text text="{i18n>worklistSubtitle}" />
+                </f:expandedContent>
+                <f:snappedContent>
+                    <Text text="{i18n>worklistSubtitle}" />
+                </f:snappedContent>
+                <f:actions>
+                    <MenuButton
+                        visible="{= ${app>/counts/total} > 1 }"
+                        icon="sap-icon://sort"
+                        tooltip="{i18n>sortTooltip}"
+                        type="Transparent">
+                        <menu>
+                            <Menu itemSelected=".onSortSelect">
+                                <MenuItem key="recent" text="Más recientes primero" icon="sap-icon://history" />
+                                <MenuItem key="amount" text="Mayor cuantía" icon="sap-icon://money-bills" />
+                                <MenuItem key="deadline" text="Urgencia de plazo" icon="sap-icon://lateness" />
+                            </Menu>
+                        </menu>
+                    </MenuButton>
+                    <Button
+                        icon="sap-icon://refresh"
+                        tooltip="{i18n>refreshTooltip}"
+                        type="Transparent"
+                        press=".onRefreshList" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox width="100%">
+                <IconTabHeader
+                    id="worklistTabs"
+                    visible="{= ${app>/counts/total} > 0 }"
+                    selectedKey="{app>/worklistTab}"
+                    select=".onTabSelect"
+                    mode="Inline"
+                    backgroundDesign="Transparent">
+                    <items>
+                        <IconTabFilter key="all" text="{i18n>tabAll} ({app>/counts/total})" />
+                        <IconTabFilter key="en_plazo" text="{i18n>tabInTime} ({app>/counts/inTime})" />
+                        <IconTabFilter key="fuera_plazo" text="{i18n>tabExpired} ({app>/counts/expired})" />
+                    </items>
+                </IconTabHeader>
+
+                <Toolbar
+                    design="Transparent"
+                    visible="{= ${app>/counts/total} > 0 }"
+                    class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+                    <SearchField
+                        id="worklistSearchField"
+                        value="{app>/searchQuery}"
+                        placeholder="{i18n>searchPlaceholder}"
+                        liveChange=".onSearchCases"
+                        search=".onSearchCases"
+                        width="100%" />
+                </Toolbar>
+
+                <List
+                    id="casesList"
+                    busy="{app>/busyWorklist}"
+                    items="{app>/filteredCases}"
+                    noDataText="{i18n>noAnalyzedCasesYet}"
+                    separators="Inner">
+                    <CustomListItem
+                        type="Active"
+                        press=".onCasePress"
+                        selected="{= ${app>caseId} === ${app>/selectedCaseId} }"
+                        highlight="{ path: 'app>lastAiStatus', formatter: '.formatter.formatAnalysisStatusState' }"
+                        class="aeatCaseItem">
+                        <VBox class="sapUiSmallMargin">
+                            <HBox justifyContent="SpaceBetween" alignItems="Start">
+                                <VBox>
+                                    <HBox alignItems="Center" wrap="Wrap">
+                                        <ObjectStatus
+                                            text="Caso {app>caseId}"
+                                            state="Indication05"
+                                            inverted="true"
+                                            class="sapUiTinyMarginEnd" />
+                                        <ObjectStatus
+                                            text="{app>taxConcept} · {app>taxPeriod}"
+                                            state="Information" />
+                                    </HBox>
+                                    <Title
+                                        text="{app>taxpayerName}"
+                                        level="H4"
+                                        wrapping="true"
+                                        class="sapUiTinyMarginTop" />
+                                    <Text
+                                        text="NIF {app>nif} · {app>caseTypeName}"
+                                        class="sapUiTinyMarginBottom" />
+                                </VBox>
+                                <ObjectNumber
+                                    number="{ path: 'app>disputedAmount', formatter: '.formatter.formatDecimal' }"
+                                    unit="EUR"
+                                    emphasized="true"
+                                    state="{ path: 'app>priority', formatter: '.formatter.formatPriorityState' }" />
+                            </HBox>
+
+                            <HBox justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap" class="sapUiTinyMarginTop">
+                                <ObjectStatus
+                                    text="{ path: 'app>deadlineDate', formatter: '.formatter.formatDeadlineShort' }"
+                                    state="{ path: 'app>deadlineDate', formatter: '.formatter.formatDeadlineState' }"
+                                    icon="{ path: 'app>deadlineDate', formatter: '.formatter.formatDeadlineIcon' }" />
+                                <ObjectStatus
+                                    text="{ path: 'app>lastAiStatus', formatter: '.formatter.formatAnalysisStatusText' }"
+                                    state="{ path: 'app>lastAiStatus', formatter: '.formatter.formatAnalysisStatusState' }"
+                                    inverted="true" />
+                            </HBox>
+                        </VBox>
+                    </CustomListItem>
+                </List>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
