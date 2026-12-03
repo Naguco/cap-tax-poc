@@ -1,0 +1,25 @@
+{
+  "name": "agente-tributario-agent",
+  "version": "1.0.0",
+  "description": "Spanish Tax Agency case analyst tool built with SAP CAP (Node.js) + SAPUI5 frontend",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sap/cds": "^9.0.0",
+    "@cap-js/sqlite": "^1.0.0",
+    "express": "^4.0.0",
+    "pdf-parse": "^1.1.1",
+    "mammoth": "^1.8.0",
+    "@sap-ai-sdk/foundation-models": "^2.0.0",
+    "@sap-ai-sdk/core": "^2.0.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.0.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "echo \"No tests for bootstrap\""
+  }
+}
