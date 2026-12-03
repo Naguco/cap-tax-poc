@@ -1,0 +1,18 @@
+<mvc:View
+    controllerName="agente.tributario.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+    <SplitApp id="splitApp">
+        <masterPages>
+            <mvc:XMLView
+                id="historyView"
+                viewName="agente.tributario.view.History" />
+        </masterPages>
+        <detailPages>
+            <mvc:XMLView
+                id="caseAnalysisView"
+                viewName="agente.tributario.view.CaseAnalysis" />
+        </detailPages>
+    </SplitApp>
+</mvc:View>

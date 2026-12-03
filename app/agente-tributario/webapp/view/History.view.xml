@@ -1,0 +1,44 @@
+<mvc:View
+    controllerName="agente.tributario.controller.History"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="historyPage"
+        title="Historial de Análisis"
+        showNavButton="false">
+        <content>
+            <List
+                id="historyList"
+                items="{
+                    path: '/AnalysisHistory',
+                    parameters: {
+                        $orderby: 'analysisDate desc'
+                    }
+                }"
+                mode="SingleSelectMaster"
+                selectionChange="onHistoryItemPress"
+                noDataText="Sin análisis previos">
+                <ObjectListItem
+                    title="{caseId}"
+                    number="{status}"
+                    press="onHistoryItemPress"
+                    type="Active">
+                    <firstStatus>
+                        <ObjectStatus
+                            text="{status}"
+                            state="{= ${status} === 'fuera_plazo' ? 'Error' : (${status} === 'completado' ? 'Success' : 'Warning') }" />
+                    </firstStatus>
+                    <attributes>
+                        <ObjectAttribute title="Contribuyente" text="{taxpayerName}" />
+                        <ObjectAttribute title="Fecha" text="{
+                            path: 'analysisDate',
+                            type: 'sap.ui.model.type.DateTime',
+                            formatOptions: { style: 'medium' }
+                        }" />
+                    </attributes>
+                </ObjectListItem>
+            </List>
+        </content>
+    </Page>
+</mvc:View>

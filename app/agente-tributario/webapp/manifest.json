@@ -1,0 +1,53 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "agente.tributario",
+    "type": "application",
+    "title": "Agente Tributario — Análisis de Expedientes",
+    "description": "Herramienta de análisis de expedientes tributarios para agentes de la AEAT",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": false, "phone": false }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "agente.tributario.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "models": {
+      "": {
+        "type": "sap.ui.model.odata.v4.ODataModel",
+        "settings": {
+          "serviceUrl": "/case-service/",
+          "synchronizationMode": "None",
+          "operationMode": "Server"
+        }
+      },
+      "app": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "data": {
+            "state": "IDLE",
+            "caseIdInput": "",
+            "busy": false,
+            "currentCase": null,
+            "analysisResult": null,
+            "plazo": null,
+            "documents": [],
+            "missingDocs": [],
+            "hasMissingDocs": false,
+            "summaryHtml": ""
+          }
+        }
+      }
+    },
+    "routing": {
+      "config": { "routerClass": "sap.m.routing.Router" },
+      "routes": [],
+      "targets": {}
+    }
+  }
+}
