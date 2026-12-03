@@ -3,40 +3,29 @@
 const fs = require('fs');
 const path = require('path');
 
-/**
- * Clean extracted text by removing noise artifacts.
- * - Strips lines that are only digits (page numbers)
- * - Strips lines shorter than 4 visible characters
- * - Collapses 3+ consecutive blank lines to 2
- * - Trims leading/trailing whitespace
- *
- * @param {string} text
- * @returns {string}
- */
 function cleanText(text) {
-  // Remove lines that are only digits (page numbers)
   text = text.replace(/^\s*\d+\s*$/gm, '');
-  // Remove lines shorter than 4 visible chars
   text = text.replace(/^.{0,3}$/gm, '');
-  // Collapse 3+ consecutive blank lines to 2
   text = text.replace(/(\r?\n){3,}/g, '\n\n');
   return text.trim();
 }
 
-/**
- * Extract plain text from a .pdf or .docx file.
- *
- * @param {string} filePath  Absolute path to the document file.
- * @returns {Promise<string>} Cleaned text content.
- */
 async function extractText(filePath) {
   const ext = path.extname(filePath).toLowerCase();
 
   if (ext === '.pdf') {
-    const pdfParse = require('pdf-parse');
-    const dataBuffer = fs.readFileSync(filePath);
-    const data = await pdfParse(dataBuffer);
-    return cleanText(data.text);
+    // Use pdfjs-dist legacy build (Node.js compatible, handles modern PDF XRef formats)
+    const pdfjsLib = require('pdfjs-dist/legacy/build/pdf.mjs');
+    const data = new Uint8Array(fs.readFileSync(filePath));
+    const loadingTask = pdfjsLib.getDocument({ data });
+    const pdf = await loadingTask.promise;
+    const pageTexts = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      pageTexts.push(content.items.map(item => item.str).join(' '));
+    }
+    return cleanText(pageTexts.join('\n'));
   }
 
   if (ext === '.docx') {
@@ -45,9 +34,7 @@ async function extractText(filePath) {
     return cleanText(result.value);
   }
 
-  throw new Error(
-    `Unsupported file extension "${ext}". Only .pdf and .docx files are supported.`
-  );
+  throw new Error(`Unsupported file extension "${ext}". Only .pdf and .docx are supported.`);
 }
 
 module.exports = { extractText };

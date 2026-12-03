@@ -6,16 +6,19 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@sap/cds": "^10.0.0",
     "@cap-js/sqlite": "^3.0.0",
-    "express": "^4.0.0",
-    "pdf-parse": "^1.1.1",
-    "mammoth": "^1.8.0",
+    "@sap-ai-sdk/core": "^2.0.0",
     "@sap-ai-sdk/foundation-models": "^2.0.0",
-    "@sap-ai-sdk/core": "^2.0.0"
+    "@sap/cds": "^10.0.0",
+    "express": "^4.0.0",
+    "mammoth": "^1.8.0",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
-    "@sap/cds-dk": "^10.0.0"
+    "@sap/cds-dk": "^10.0.0",
+    "docx": "^9.16.2",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.21.0"
   },
   "scripts": {
     "start": "cds-serve",
